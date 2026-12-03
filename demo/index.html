@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-starting><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><link rel="icon" type="image/svg+xml" sizes="any" href="./layers.svg"><title>冷却层纹演示 · 层间实验室</title><style>
+<html lang="zh-CN" data-starting><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><link rel="icon" type="image/svg+xml" sizes="any" href="./layers.svg"><title>冷却层纹演示 · 层间实验室</title><link rel="stylesheet" href="./site-home.css"><style>
 html[data-starting],html[data-starting] body{margin:0;background:#131211}
 html[data-starting] body>:is(header,main){visibility:hidden}
 #startup{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:#131211;color:#f5f0e7;font:16px/1.5 system-ui,"Microsoft YaHei UI",sans-serif}
@@ -8,24 +8,16 @@ html[data-starting] body>:is(header,main){visibility:hidden}
 #startup .ring{width:28px;height:28px;box-sizing:border-box;border:3px solid #594738;border-top-color:#f3a35c;border-radius:50%;animation:startup-spin .9s linear infinite}
 #startup button{font:inherit;cursor:pointer;color:#211a13;background:#f3a35c;border:0;border-radius:7px;padding:8px 18px}
 #startup [hidden]{display:none}
-.site-home {
-  display: inline-flex;
-  align-items: center;
-  gap: .35em;
-  min-height: 44px;
-  padding-inline: .5em;
-  color: #ffc27a;
-  font-size: 14px;
-  white-space: nowrap;
-  text-decoration: none;
-}
-.site-home:hover { text-decoration: underline; text-underline-offset: .2em; }
-.site-home:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; border-radius: 4px; }
 .mast .site-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .mast .site-navigation a { margin-left: 0; }
+.mast .site-navigation .site-home:hover { text-decoration: none; }
+header.mast .shell { min-height: 56px; }
+@media (max-width: 360px) {
+  .mast .brandicon { display: none; }
+}
 @media (max-width: 380px) {
   .mast .shell { gap: 5px; }
-  .mast .site-navigation { gap: 4px; }
+  .mast .site-navigation { flex-wrap: nowrap; gap: 4px; }
 }
 @keyframes startup-spin{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){#startup .ring{animation:none}}
@@ -35,7 +27,7 @@ html[data-starting] body>:is(header,main){visibility:hidden}
 <div id="startup"><div class="card">
 <span class="ring" aria-hidden="true"></span><strong role="status">正在加载中……</strong>
 <button type="button" hidden>重新加载</button><noscript>请启用 JavaScript 以查看 3D 预览。</noscript>
-<a class="site-home" href="https://alexxpowered.top/"><span aria-hidden="true">←</span> 返回首页</a>
+<a class="site-home" href="https://alexxpowered.top/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg><span>返回首页</span></a>
 </div></div>
 <script data-styles="preview.css smooth.css?v=menus-1">
 const previewStartup = (() => {
@@ -69,7 +61,7 @@ const previewStartup = (() => {
 })();
 </script>
 <script src="voron-gcode.js"></script><script src="smooth-package.js?v=live-curve-1"></script><script src="smooth-example.js?v=live-curve-1"></script><script src="smooth-worker.js?v=live-curve-1"></script><script src="slicer-open.js"></script><script src="smooth-cache.js?v=live-curve-2"></script><script src="smooth-ui.js?v=preview-busy-1"></script>
-<header class="mast"><div class="shell"><span class="brandicon" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m3 9 10-5 10 5-10 5zM3 13l10 5 10-5M3 17l10 5 10-5"/></svg></span><span class="brand">层间实验室</span><nav class="site-navigation" aria-label="页面导航"><a class="site-home" href="https://alexxpowered.top/"><span aria-hidden="true">←</span> 返回首页</a><a id="helpLink" href="#basis">原理与依据 ↘</a></nav></div></header>
+<header class="mast"><div class="shell"><span class="brandicon" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m3 9 10-5 10 5-10 5zM3 13l10 5 10-5M3 17l10 5 10-5"/></svg></span><span class="brand">层间实验室</span><nav class="site-navigation" aria-label="页面导航"><a class="site-home" href="https://alexxpowered.top/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg><span>返回首页</span></a><a id="helpLink" href="#basis">原理与依据 ↘</a></nav></div></header>
 <main class="shell"><div class="intro"><div><h1>冷却层纹演示</h1><p>逐层用时决定主要趋势，局部覆盖时间和填充拉扯修正外墙位移。</p></div><div class="choose"><label for="material">材料</label><select id="material"><option value="pla">PLA</option><option value="petg" selected>PETG</option><option value="plaCF">PLA-CF</option><option value="petgHF">PETG-HF</option><option value="tpu95">TPU-95A</option><option value="tpu75">TPU-75A</option><option value="pa6CF">PA6-CF</option><option value="abs">ABS</option><option value="custom">自定义材料</option></select><button id="upload" class="upload"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>导入 G-code</button><input id="file" type="file" accept=".gcode,.gco,.gc,.gcode.3mf,.3mf" hidden></div></div>
 <p id="materialNote" class="status" role="status" hidden></p><div id="fileStatus" class="status" role="status" hidden></div><div id="plateBox" class="plateBox" hidden><label for="plate">选择打印盘</label><select id="plate"></select><button id="loadPlate">载入这盘</button></div>
 <div class="lab"><div class="core"><section class="viewport" id="viewport" aria-label="模型预览"><canvas id="bedGrid" class="bedGrid" aria-hidden="true"></canvas><canvas id="stage" class="stage" tabindex="0" aria-label="打印模型。左键拖动旋转，按住中键拖动平移，滚轮缩放。方向键旋转，Shift 加方向键平移，Home 复位。"></canvas><div class="stageHead"><div class="modelTitle"><h2 id="modelTitle"></h2><small id="dimensions"></small><br><span id="fallback" class="fallback" hidden>二维投影</span></div><div class="viewSwitches" role="group" aria-label="3D 视图开关"><button id="amplify" type="button" role="switch" aria-checked="true" title="开启时按 20 倍显示冷缩位移，关闭时按原始比例显示" class="switch"><i aria-hidden="true"></i><span>效果放大</span></button><button type="button" class="switch fieldSwitch" id="color" role="switch" aria-checked="false"><i aria-hidden="true"></i><span>内缩着色</span></button><button type="button" class="switch" id="smoothSwitch" aria-controls="smoothPanel"><i aria-hidden="true"></i><span id="smoothAction">计算平滑层时间</span></button></div></div>

@@ -1,0 +1,28 @@
+.site-home {
+  --home-surface: #3a2c21;
+  --home-border: #8c6847;
+  --home-ink: #ffce94;
+  --home-hover: #503a28;
+  --home-active: #5c412b;
+}
+.site-home {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--home-border);
+  border-radius: 9px;
+  background: var(--home-surface);
+  color: var(--home-ink);
+  font: 600 13px/1.3 system-ui, "Microsoft YaHei", sans-serif;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.site-home svg { flex: none; }
+.site-home:hover { background: var(--home-hover); text-decoration: none; }
+.site-home:active { background: var(--home-active); }
+.site-home:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
